@@ -1,0 +1,154 @@
+/* Reset de márgenes, paddings y box-sizing para todos los elementos */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Estilos generales del body */
+body {
+  min-height: 100vh; /* Ocupa al menos toda la altura de la ventana */
+  background-color: #c5fcda; /* Fondo verde claro */
+}
+
+/* Estilos principales de la tarjeta */
+.blog_card {
+  background: #fff; /* Fondo blanco */
+  border-radius: 15px; /* Bordes redondeados */
+  box-shadow: 8px 8px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  max-width: 400px; /* Ancho máximo */
+  margin: 40px auto; /* Centrada y con margen vertical */
+  overflow: hidden; /* Oculta desbordes */
+  position: relative; /* Para posicionar hijos absolutos */
+  display: flex; /* Flexbox para organizar el contenido */
+  flex-direction: column; /* Apila verticalmente */
+}
+
+/* Contenedor de la imagen principal */
+.blog_card_image {
+  position: relative; /* Para overlay absoluto */
+  aspect-ratio: 17/11; /* Proporción de la imagen */
+  width: 100%; /* Ocupa todo el ancho */
+  overflow: hidden; /* Oculta desbordes */
+}
+
+/* Imagen principal de la tarjeta */
+.blog_card_image img:not(.overlay) {
+  width: 100%; /* Ocupa todo el ancho */
+  height: 100%; /* Ocupa toda la altura del contenedor */
+  object-fit: cover; /* Recorta la imagen para cubrir el área */
+  display: block; /* Elimina espacios debajo de la imagen */
+  position: absolute; /* Posiciona dentro del contenedor */
+  top: 0; /* Arriba */
+  left: 0; /* A la izquierda */
+}
+
+/* Overlay decorativo sobre la imagen */
+.blog_card_image .overlay {
+  position: absolute; /* Posiciona sobre la imagen */
+  left: 0; /* A la izquierda */
+  bottom: -8px; /* Ajusta la posición vertical del overlay */
+  width: 100%; /* Ocupa todo el ancho */
+  height: auto; /* Altura automática */
+  max-height: 40%; /* Limita la altura máxima */
+  pointer-events: none; /* No recibe eventos del mouse */
+  z-index: 2; /* Sobre la imagen */
+}
+
+/* Contenido textual de la tarjeta */
+.blog-card-content {
+  background: #fff; /* Fondo blanco */
+  position: relative; /* Para posicionar hijos si es necesario */
+  padding: 10px 48px 45px 28px; /* Espaciado interno */
+  display: flex; /* Flexbox para organizar el contenido */
+  flex-direction: column; /* Apila verticalmente */
+  gap: 12px; /* Espacio entre elementos */
+}
+
+/* Título de la tarjeta */
+.blog-card-content h2 {
+  font-family: 'Lato', sans-serif; /* Fuente Lato */
+  font-size: 1.5rem; /* Tamaño grande */
+  font-weight: 700; /* Negrita */
+  margin-bottom: 8px; /* Espacio debajo del título */
+  color: #111729; /* Color oscuro */
+}
+
+/* Párrafo descriptivo */
+.blog-card-content p {
+  color: #677489; /* Color gris azulado */
+  font-size: 1rem; /* Tamaño estándar */
+  margin-bottom: 0; /* Sin espacio extra abajo */
+}
+
+/* Pie de la tarjeta (información del autor) */
+.blog_card_foot {
+  display: flex; /* Flexbox para alinear avatar y texto */
+  align-items: center; /* Centra verticalmente */
+  gap: 12px; /* Espacio entre avatar y texto */
+  padding: 25px 24px 24px 24px; /* Espaciado interno */
+  border-top: 1px solid #f2f5f9; /* Línea separadora arriba */
+  background: #fff; /* Fondo blanco */
+  z-index: 3; /* Sobre otros elementos */
+  position: relative; /* Para posicionar hijos si es necesario */
+}
+
+/* Avatar del autor */
+.blog_card_foot img {
+  width: 40px; /* Ancho fijo */
+  height: 40px; /* Alto fijo */
+  border-radius: 50%; /* Redondea la imagen (círculo) */
+  object-fit: cover; /* Recorta la imagen para cubrir el área */
+}
+
+/* Texto del pie de la tarjeta */
+.blog_card_foot p {
+  margin: 0; /* Sin margen */
+  color: #111729; /* Color oscuro */
+  font-size: 1rem; /* Tamaño estándar */
+}
+
+/* Enlace del nombre del autor */
+.blog_card_foot a {
+  color: #111729; /* Color oscuro */
+  font-weight: bold; /* Negrita */
+  text-decoration: none; /* Sin subrayado */
+}
+
+/* Efecto hover en el enlace del autor */
+.blog_card_foot a:hover {
+  text-decoration: underline; /* Subraya al pasar el mouse */
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 500px) {
+  .blog_card {
+    max-width: 95vw; /* Ocupa casi todo el ancho de la pantalla */
+    margin: 20px auto; /* Menos margen vertical */
+  }
+  .blog-card-content,
+  .blog_card_foot {
+    padding-left: 12px; /* Menos padding lateral */
+    padding-right: 12px;
+  }
+  .blog_card_image {
+    aspect-ratio: 16/10; /* Proporción diferente para móviles */
+  }
+  .blog_card_image .overlay {
+    max-height: 50%; /* Overlay más alto en móviles */
+  }
+}
+
+/* Información del autor y créditos */
+.author-info {
+  font-size: 14px; /* Tamaño pequeño */
+  text-align: center; /* Centrado */
+  margin-top: 16px; /* Espacio arriba */
+  color: rgb(55, 65, 81); /* Color gris oscuro */
+}
+
+/* Enlaces en la información del autor */
+.author-info a {
+  color: rgb(55, 65, 81); /* Mismo color que el texto */
+  text-decoration: underline; /* Subrayado */ 
+}
